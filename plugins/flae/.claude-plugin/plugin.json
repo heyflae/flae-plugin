@@ -1,0 +1,6 @@
+{
+  "name": "flae",
+  "version": "0.2.0",
+  "description": "Skills for building and checking FLAE Agents, Tools, Workspace Skills and Workforces from Claude Code and Codex.",
+  "author": { "name": "FLAE" }
+}

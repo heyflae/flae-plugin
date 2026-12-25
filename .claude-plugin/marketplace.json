@@ -1,0 +1,12 @@
+{
+  "name": "flae",
+  "description": "The FLAE plugin for Claude Code and Codex.",
+  "owner": { "name": "FLAE" },
+  "plugins": [
+    {
+      "name": "flae",
+      "source": "./plugins/flae",
+      "description": "Build and check FLAE Agents, Tools and Workforces."
+    }
+  ]
+}
