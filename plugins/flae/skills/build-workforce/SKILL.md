@@ -11,11 +11,7 @@ A Workforce is a team on a canvas: who does which part, who passes work to whom,
 
 ## 1. Is a Workforce needed?
 
-Start with one Agent with Tools and Skills. Build a Workforce only when at least one holds:
-
-- several specialist Agents pass work to each other (advisor → order-taker, writer → reviewer);
-- a chain of Tools must **always** run after a step (create order → create shipment → append sheet row);
-- a person must approve between steps.
+Skill `designing-agents` decides that, with the number of Agents and the pattern. If nobody made that choice yet, read it before you create anything.
 
 One Workforce per rhythm: a scheduled job, a reaction to an event and a conversation are separate Workforces. Keep it small: one responsibility per Agent; three Tools that always run together with no approval between them are better as one Tool.
 
@@ -39,7 +35,7 @@ One Workforce per rhythm: a scheduled job, a reaction to an event and a conversa
 | AGENT | A Workspace Agent. Shared: the canvas has no per-Workforce Agent settings, so never change the Agent for this Workforce (below) |
 | TOOL | A Workspace Tool the graph always runs at that point |
 | CONDITION | A gate or router: in LLM mode one plain sentence; in rules mode rules on earlier outputs, matching all or any |
-| JOIN | Waits for parallel branches (all, or the first), then passes their outputs on as one |
+| JOIN | Waits for every parallel branch, then passes their outputs on as one. A failed branch is left out and not named |
 | NOTE | Text for people; never runs |
 
 **Never change an Agent's instructions for the sake of one Workforce.** The same Agent answers on its other channels and Workforces, and a rule for this one would change them all. A rule for this channel or this Workforce (a public comment, an event's fields) goes in the inputs you map into the Agent, or in the instructions of the `DELEGATE` or `HANDOFF` edge into it. If neither can carry it, ask the user. Your task's object is the Workforce: do not update other objects.
@@ -64,7 +60,7 @@ Ask: after this step, who talks to the sender?
 When the brief names a business skill, read the entry of that job first: its approval steps and hand-overs to a person go on the canvas, as the spec confirmed them.
 
 - Approval exists only on a `NEXT_STEP` edge into a Tool: it runs on its own, or it requires a person.
-- An edge with no approval set runs on its own. Set every edge into a write Tool to require approval; the user relaxes it later if they want.
+- An edge with no approval set runs on its own. Set every edge into a write Tool to require approval; the user relaxes it later if they want. One exception: when the confirmed spec says one approval covers the fixed steps after it, only the first of those edges asks.
 - Leave the approver empty unless the brief gives a member's ID; say in your report that the user picks the approver on the canvas.
 - In a Workforce with a conversation, an approval does not block the conversation: that branch waits while the Agent keeps answering. No Join may come after such an edge.
 
@@ -73,13 +69,14 @@ When the brief names a business skill, read the entry of that job first: its app
 An edge into a Tool or an Agent maps the target's inputs with `{{…}}` templates.
 
 - Map every required input of a Tool on its `NEXT_STEP` edge.
+- A value mapped into an Agent that comes right after another Agent reaches it only through a variable that Agent declares (skill `build-agent`, section 5) and its instructions use.
 - Read earlier outputs by node id: an Agent's reply is `{{<node id>.text}}`, a Tool's outputs are `{{<node id>.<field>}}`, a Join's are `{{<join id>.<last node of the branch>.<field>}}`.
 - Also available: `{{message}}` (the latest message), `{{input.<name>}}` (Start's inputs), `{{contact.<field>}}` (the run's contact: a Start input named `contact` of type contact; an Agent sees the customer only if it declares `contact` itself), `{{trigger.<field>}}`, `{{today}}`, `{{now}}`.
 - A delegate input left empty is filled by the calling Agent when it calls.
 
 ## 7. Conversations and parallel branches
 
-- When a chat channel starts the Workforce, turn on Start's conversation setting. Then at least one Agent must reply to the sender directly: one reached by `NEXT_STEP` from Start or from another Agent, or the target of a `HANDOFF`. An Agent reached only by `DELEGATE`, or by `NEXT_STEP` from a Tool, Condition or Join, never replies to the sender.
+- No live channel starts a Workforce today, so leave Start's conversation setting off. In a Workforce that already has it on, at least one Agent must reply to the sender directly: one reached by `NEXT_STEP` from Start or from another Agent, or the target of a `HANDOFF`. An Agent reached only by `DELEGATE`, or by `NEXT_STEP` from a Tool, Condition or Join, never replies to the sender.
 - **Only a Message Automation on a Facebook Page sends the replying Agent's text back** to the sender; there, plan no send Tool. An App event (a Zalo message received, a new order) runs the Workforce but sends nothing by itself: the Agent's text is only saved. To answer, the Workforce ends with a Tool step that sends (for Zalo `zalo.message_received`: the Automation maps the event's `user_id` to a Start input, and a Tool built on Zalo's send text action sends the Agent's `{{<node id>.text}}` to `{{input.user_id}}`). Leave Start's conversation setting off on a Workforce an App event starts.
 - Facebook comments are not an App event source today: no Automation starts a Workforce on a new comment. Say so instead of building one.
 - Two or more `NEXT_STEP` edges out of one node run in parallel. A step that needs results from several parallel branches comes after a Join.
@@ -111,7 +108,8 @@ An error instead of issues means the graph's shape is wrong (an edge type betwee
 When an event in a connected App must start the Workforce (a new order, a message received on Zalo), create an App event Automation in the Web Assistant: `automation_create` with `trigger_type` APP_EVENT, a name, the App connection (`workspace_integration_id`: the `id` that `integration_list` gives the App), the `event_key`, `config` (conditions, and the mapping of the event's fields to Start's inputs) and `target_kind` WORKFORCE with the Workforce's ID. Map every required Start input that has no default.
 
 - It is saved as a draft and does nothing until the user approves it on the go-live card, after the Workforce. `automation_update_draft` changes a draft; `automation_inspect` shows it.
-- Schedule and Webhook Automations work today, but you cannot create them: only Message and App event are yours. For a schedule ("báo cáo 8h sáng") or a webhook, build the Workforce it runs, then put the Automation in the plan's `user_todo` with the Automations page link: the user creates it there and picks the Workforce. Never say they are coming soon.
+- A Schedule ("báo cáo 8h sáng") is `automation_create` with `trigger_type` SCHEDULE, `target_kind` WORKFORCE and `config`: `schedule` (skill `build-agent`, section 11, lists its fields) and `inputs` for Start. When one Agent can do the whole work, give it to the Agent instead: no Workforce is needed.
+- A Webhook Automation works today, but you cannot create it: build the Workforce it runs, then put the Automation in the plan's `user_todo` with the Automations page link: the user creates it there and picks the Workforce. Never say it is coming soon.
 - Over MCP there are no Automation tools: the user creates it on the Automations page.
 
 ## 11. Report

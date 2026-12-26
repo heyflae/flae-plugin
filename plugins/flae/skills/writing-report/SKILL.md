@@ -7,7 +7,7 @@ metadata:
 
 # Writing the report of a big task
 
-Over MCP there are no `big_task_*` operations and no `files_render`: send the user to the campaign's page in the Web App (Campaigns, in the Operations group of the sidebar). The written report is in the Assistant chat that started the campaign: **Open report chat** on that page opens it. The results are in **Download Excel** on the same page.
+Over MCP there are no `big_task_*` operations and no `files_render`: send the user to the Web App. A finished list has its report in Tasks (the **List** button shows only lists), and **Download Excel** on the list's page gives the results. For a report in another form, they ask the Assistant there.
 
 You write the report as a structured document. You run no code, so you never count: every number comes from `big_task_results`.
 

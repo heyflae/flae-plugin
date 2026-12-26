@@ -75,7 +75,7 @@ Use inspect, list and test tools, `brain_search` and `brain_gather` to read the 
 
 **Workforce**
 - `workforce_inspect` issues: `NOT_PUBLISHED` is expected and never a finding, and neither is `NOT_CONNECTED` for an integration the plan already tells the user to connect. Every other issue is a finding (an `UNMAPPED` warning too, unless the brief says the Agent fills that input).
-- Each Agent and Tool node refers to the ID the brief names, the edges have the types and directions the plan describes, and every edge into a write Tool requires approval.
+- Each Agent and Tool node refers to the ID the brief names, the edges have the types and directions the plan describes, and every edge into a write Tool requires approval, unless the spec says one approval covers the steps after it.
 - Run `workforce_test` with 1–3 messages from the done-when: it must reach the end without error. An approval on an edge into a write Tool is expected.
 
 ### Across objects
@@ -89,9 +89,10 @@ When the brief names a business skill, check that no object breaks a rule the sp
 
 **The Workforce graph**
 - `workforce_inspect` lists no issue other than `NOT_PUBLISHED`. `NOT_PUBLISHED` only means the user has not published that Agent or Tool yet. `NOT_CONNECTED` is also expected for an integration the plan's to-do list already tells the user to connect.
-- Edges into write Tools require approval.
+- Edges into write Tools require approval, with the same exception.
 
 **Against the plan**
+- The design is the one the spec confirmed (skill `designing-agents`): a Workforce or a second Agent with no reason in the plan is a finding, and so is a step that needs judgment and has no Agent.
 - Every task's object exists, with the planned name and part.
 - Nothing extra: search the list tools by the planned names for duplicates a retry may have left.
 - Each object does what its task's done-when says; a failed task stays failed.

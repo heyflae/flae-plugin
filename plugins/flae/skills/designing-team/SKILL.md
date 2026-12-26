@@ -22,7 +22,7 @@ Read the business skills (`business-sales`, `business-marketing`, `business-cust
 
 ## 3. Team map
 
-One line per role: name, its job, Agent or Workforce or Tool, what starts it, who approves, when it hands over to a person, and which role it hands work to. Fill each line from the "How to build" part of that job, and from the owner's answers. Jobs that answer the same channel share one Agent (a channel has one answerer, set in Automations); its team-map line lists all its jobs; phase 1 may be that Agent. The rules for choosing the building block are in `writing-plan` section 3; apply them there, not here.
+One line per role: name, its job, Agent or Workforce or Tool, what starts it, who approves, when it hands over to a person, and which role it hands work to. Fill each line from the "How to build" part of that job, and from the owner's answers. Jobs that answer the same channel share one Agent (a channel has one answerer, set in Automations); its team-map line lists all its jobs; phase 1 may be that Agent. Skill `designing-agents` decides the shape of each role (a Tool, one Agent or a Workforce), also when "How to build" names another one.
 
 ## 4. Phases
 

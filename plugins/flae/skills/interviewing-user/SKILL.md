@@ -58,8 +58,9 @@ Its parts, each a heading in the user's language, each line short:
 8. **Voice:** only for an Agent that talks to customers, as the user said it.
 9. **What a good result looks like:** these lines become the eval cases of the plan. When a business skill applies, draw them from its **What goes wrong** line and the reference's Yes/no checks.
 10. **Not in this build:** what waits for a later phase, and what FLAE cannot do (from the research), with what it waits for.
-11. **Team and phases:** when the request holds several jobs, the team map and the phase this Build covers (skill `designing-team`).
-12. **Assistant's proposals:** only safety rules a business skill states, one per line, each naming that business skill as its source; the user confirms them with the spec. Who takes a job, policies and numbers are never proposed: they stay questions.
+11. **Design:** a Tool, one Agent or a Workforce, and the reason in the words of the user's work (skill `designing-agents`).
+12. **Team and phases:** when the request holds several jobs, the team map and the phase this Build covers (skill `designing-team`).
+13. **Assistant's proposals:** only safety rules a business skill states, one per line, each naming that business skill as its source; the user confirms them with the spec. Who takes a job, policies and numbers are never proposed: they stay questions.
 
 A later phase is a new Build with a new spec. Its first line is the path of the earlier phase's spec, and it copies the team map from there; the earlier spec stays as it was.
 

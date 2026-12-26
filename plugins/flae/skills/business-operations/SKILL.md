@@ -20,7 +20,7 @@ Nothing here moves money or contacts anyone alone. A purchase order, a message t
 - "Shop hứa với khách giao trong bao lâu, và quá bao lâu thì coi là trễ?"
 - "Đơn nào thì shop muốn được báo ngay, đơn nào gom lại xem mỗi ngày một lần?"
 - "Ai là người quyết hoàn tiền, và hoàn bằng cách nào?"
-**How to build:** a scheduled Workforce lists the orders in the four kinds; an Agent drafts the next action for each; a person approves the batch and confirms any refund separately.
+**How to build:** an Agent on a Schedule lists the orders in the four kinds with a fixed Tool and drafts the next action for each; a person approves the batch and confirms any refund separately.
 **What goes wrong:** an update sent without approval; a refund issued by the Agent; a refund staged on a disputed charge; an order detail invented; the worklist not sorted by what is most urgent.
 
 Reference: [order-problems](references/order-problems.md).
@@ -35,7 +35,7 @@ Reference: [order-problems](references/order-problems.md).
 - "Nhà cung cấp có mức đặt tối thiểu hoặc quy cách đóng gói không?"
 - "Mặt hàng nào bán theo mùa, và mùa đó vào lúc nào?"
 - "Kho được kiểm đếm lần cuối khi nào?"
-**How to build:** a scheduled Workforce computes speed and cover and writes the buy list with its amounts; the owner approves the list; an Agent drafts the purchase order and the supplier message; a person approves the send.
+**How to build:** on a Schedule, a fixed Tool computes speed and cover and an Agent writes the buy list with its amounts; the owner approves the list; the same Agent drafts the purchase order and the supplier message; a person approves the send.
 **What goes wrong:** a stock-out date for an item with too little history; an out-of-stock period read as zero demand; a slow item reordered; a reorder not reduced by stock already on order; seasonality applied to under a year of data; units reported without money; a purchase order sent on the approval of the list; a stock count taken as current when it is old.
 
 Reference: [stock](references/stock.md).
@@ -49,7 +49,7 @@ Reference: [stock](references/stock.md).
 - "Shop ghi những khoản khách nợ ở đâu? Có file xuất ra được không?"
 - "Khách nào được nhắc nhẹ, khách nào cần nhắc mạnh hơn, và ai quyết?"
 - "Khách trả bằng cách nào, và tiền về đâu thì shop biết?"
-**How to build:** a scheduled Workforce reads the record, drops the possibly paid and scores the rest; an Agent drafts one reminder per customer; a person approves the batch (how many, to whom, from which account).
+**How to build:** on a Schedule, a fixed Tool reads the record, drops the possibly paid and scores the rest; an Agent drafts one reminder per customer; a person approves the batch (how many, to whom, from which account).
 **What goes wrong:** a reminder to a customer who paid in the last 14 days; a reminder to someone not in the record; two reminders to one customer for two amounts; the same tone for a good payer and a repeat late one; a draft changed after approval and sent without a new yes; a payer matched by name only treated as unpaid or as paid.
 
 Reference: [money-owed](references/money-owed.md).
@@ -63,7 +63,7 @@ Reference: [money-owed](references/money-owed.md).
 - "Chủ shop muốn xem những con số nào mỗi tuần?"
 - "Khoản thanh toán lỗi hoặc đang chờ từ bao nhiêu tiền thì phải báo?"
 - "Muốn nhận bản tin vào ngày nào, qua đâu?"
-**How to build:** a scheduled Workforce pulls the sources in parallel and writes the page; the owner reads it; a risk that needs action goes to the job that owns it.
+**How to build:** an Agent on a Schedule reads the sources with fixed Tools and writes the page; the owner reads it; a risk that needs action goes to the job that owns it.
 **What goes wrong:** a number invented where a source returned nothing; a figure with no comparison; an adjective in place of a number; a source error shown in the middle of the page; a risk with no record and no next step; a list of everything with no single top priority.
 
 Reference: [business-brief](references/business-brief.md).

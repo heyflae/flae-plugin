@@ -48,7 +48,7 @@ Answer each item from what you read, not from what seems likely.
 
 ## 5. Sort the task
 
-- **Ready:** published objects and connected Apps already do the whole task. Skip the plan. If only the trigger is missing, create it as a draft first (`automation_create`, for example a Message Automation on a published Agent), then call `golive_propose` with what will run. It only checks: when `blocking` is empty, call `golive_apply` alone with its `golive_id`, which shows the user the go-live card. The user creates a Schedule or Webhook trigger on the Automations page; give the link.
+- **Ready:** published objects and connected Apps already do the whole task. Skip the plan. If only the trigger is missing, create it as a draft first (`automation_create`, for example a Message Automation on a published Agent, or a Schedule that gives one its work every morning), then call `golive_propose` with what will run. It only checks: when `blocking` is empty, call `golive_apply` alone with its `golive_id`, which shows the user the go-live card. The user creates a Webhook trigger on the Automations page; give the link.
 - **Buildable:** every capability exists; the Workspace lacks some objects, or an App is not connected. Write a plan (skill `writing-plan`). A missing App connection goes in the plan's to-do list; the go-live card waits for it.
 - **Platform gap:** a needed capability does not exist in FLAE (for example today: calling a list of customers by phone, exporting an Excel report, a channel or trigger the guide marks as coming soon). Then:
   1. Say plainly which part FLAE cannot do and why, in the user's language.

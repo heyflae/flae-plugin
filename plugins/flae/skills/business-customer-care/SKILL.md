@@ -48,7 +48,7 @@ Reference: [complaints](references/complaints.md).
 - "Đánh giá và bình luận của khách nằm ở đâu? Có file xuất ra được không?"
 - "Ai đang trả lời đánh giá, và có từ nào không được dùng?"
 - "Khi có đánh giá xấu, khách nên liên hệ ai để được xử lý riêng?"
-**How to build:** a scheduled Workforce pulls the reviews and writes the report; an Agent drafts each reply in the shop's voice; a person approves each before it is posted.
+**How to build:** an Agent on a Schedule reads the reviews, writes the report and drafts each reply in the shop's voice; a person approves each before it is posted.
 **What goes wrong:** a quote paraphrased; a rating or count not actually read; a reply arguing with the reviewer; a remedy promised outside the policy; a reply posted without approval; an empty source read as good news; a reply that says "rất tiếc vì chị cảm thấy vậy".
 
 Reference: [reviews](references/reviews.md).
@@ -63,7 +63,7 @@ Reference: [reviews](references/reviews.md).
 - "Shop có gì để khách cũ quay lại: ưu đãi, quà, hàng mới, hay chỉ hỏi thăm?"
 - "Có khách nào shop không muốn nhắn không?"
 - "Khi khách đang có chuyện không vui với shop, ai sẽ gọi cho họ?"
-**How to build:** a scheduled Workforce lists quiet customers; the owner confirms the list and the offer; an Agent drafts the three messages; a person approves each batch (how many, to whom, from which account); a reply stops the sequence and a complaint goes to a person.
+**How to build:** an Agent on a Schedule lists quiet customers with a fixed Tool; the owner confirms the list and the offer; the Agent drafts the three messages; a person approves each batch (how many, to whom, from which account); a reply stops the sequence and a complaint goes to a person.
 **What goes wrong:** quiet measured against an average; a list ranked by silence alone; an offer in message one; an offer the owner did not confirm; a generic "we miss you" to everyone; a message to a customer whose last contact was a bad review; a sequence still running after a reply; import dates read as order dates.
 
 Reference: [win-back](references/win-back.md).

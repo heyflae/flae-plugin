@@ -11,6 +11,7 @@ An Agent decides how to handle each request: what to answer, which Tool to call,
 
 ## 1. Reuse or create
 
+- Before a new Agent, and before you split one that does too much, read skill `designing-agents`: whether the work needs an Agent, and what this one receives, returns and stops at.
 - `agent_list` with words from the request: read each Agent's name and description, then `agent_inspect` only the candidates. If one fits, change it (`agent_update_draft`) instead of making a near-copy.
 - `agent_create` makes a new draft with a name, description, instructions, model, Tools and Skills. The description says in one or two sentences, in the user's language, what the Agent does, for whom and on which channel ("Trả lời khách trên Zalo OA về đơn hàng và đổi trả; chuyển nhân viên khi khách muốn hoàn tiền."). Lists show it next to the name. Change it with `agent_update_draft` (`description` alone keeps the draft and its passing tests) only before the Agent is first published.
 - `agent_update_draft` changes a draft. A field you leave out keeps its value; a list you give replaces the whole list. To add one Tool, send the Tools `agent_inspect` lists plus the new one.
@@ -48,7 +49,7 @@ Be concrete: rules with numbers, examples of good replies, no placeholders. Keep
 
 ## 5. Variables
 
-- A variable is an input given when a run starts (`{{customer_name}}` in the instructions), for an Agent reused with different inputs, such as a Workforce mapping. Most Agents need none.
+- A variable is an input given when a run starts (`{{customer_name}}` in the instructions), for an Agent reused with different inputs, such as a Workforce mapping. Most Agents need none; one that must read a mapped value in a Workforce does.
 - Every `{{name}}` in the instructions needs a declared variable, or the draft cannot be published. Declare them with `agent_update_draft` (`agent_create` takes none): a lowercase snake case name, a type (text, number, bool, date or choice with options), a description, required or not, and a default.
 - System values need no declaration: `{{today}}`, `{{now}}`. The other names cannot be variables: channel, trigger, now, today, input, message.
 - **The customer is a variable named `contact`** (type `contact`, no default, at most one). Only an Agent that declares it sees the customer: `{{contact.name}}` and the other `{{contact.*}}` fields, the Customer context, and the contact tools (create or update a contact, recall a contact). Without it, `{{contact.*}}` in the instructions blocks publishing.
@@ -101,6 +102,14 @@ Every new or changed Agent needs an eval set that passes on its current draft be
 
 A Message Automation binds a Facebook Page to one Agent; it delivers the Agent's replies, so the Agent needs no send Tool. In the Web Assistant: `automation_create` with `trigger_type` MESSAGE, `provider` FACEBOOK, the `page_id` and the Agent's ID as `target_id`. The Agent may still be a draft. Find the Page in the `pages` that `integration_inspect` (provider facebook) lists; if the Page is not there, the user connects it on the Integrations page first. The Automation is saved as a draft and goes live on the same go-live card as its Agent, after it. Over MCP there are no Automation tools: the user creates it on the Automations page. If the Agent declares no `contact`, the card warns that it will not know who is messaging; declare `contact` first when the Agent serves customers (section 5).
 
-## 11. Report
+## 11. Work on a schedule
+
+A Schedule Automation gives the Agent work by itself ("mỗi sáng 8 giờ tổng hợp đơn hôm qua"). In the Web Assistant: `automation_create` with `trigger_type` SCHEDULE, a name, `target_kind` AGENT, the Agent's ID as `target_id`, and `config`: `schedule` (`kind` DAILY, WEEKLY with `weekdays` 1 to 7 from Monday, MONTHLY with `day_of_month` 1 to 28, or ONCE with `date`; `time` as "08:00"; `timezone`, the Workspace's unless the user says another), `message` (the whole work in the user's language, as they would write it to the Agent) and `variables` (a value for each required variable of the Agent).
+
+- Each run is a new chat between the Agent and the Automation's creator, with a Task: the Agent can save results there and ask for approval, and remembers nothing of the run before. Put in `message` all it needs.
+- Ask for the time, or which Agent, when the user did not say. Only a published chat Agent works, not a voice one; the Agent may still be a draft when both go on one card.
+- It is saved as a draft and goes live on the go-live card, after its Agent. Over MCP the user sets it up on the Automations page.
+
+## 12. Report
 
 The Agent's name, ID and `web_url`; created or updated; chat or voice; its Tools and Skills; each test message with what happened; the eval set with its pass rate on the draft (and on the active version for a live Agent); anything not done (a Skill to publish first, a voice Agent tested in text only).

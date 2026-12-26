@@ -21,7 +21,7 @@ Numbers below (message length, count and spacing of follow-ups) are the source's
 - "Khách mua nhiều và quay lại nhất của shop là những ai? Mình rút từ đơn thật rồi bạn sửa lại giúp."
 - "Loại khách nào shop không nhận?"
 - "Ai sẽ liên hệ họ, và qua kênh nào?"
-**How to build:** a scheduled Workforce reads orders and conversations, an Agent writes the profile and a short list with a reason on each row, the owner approves the list; contacting anyone follows `follow-up`; 1.1 finds new people who match the profile. The profile is confirmed by the owner before use.
+**How to build:** an Agent on a Schedule reads orders and conversations and writes the profile and a short list with a reason on each row, the owner approves the list; contacting anyone follows `follow-up`; 1.1 finds new people who match the profile. The profile is confirmed by the owner before use.
 **What goes wrong:** asked for a bought list, the Assistant pretends it can; the profile comes from what the owner wishes, not orders; the list is long and each row has no reason; a missing contact detail is made up; a non-fit appears in the list.
 
 Reference: [finding-customers](references/finding-customers.md).
@@ -66,7 +66,7 @@ Reference: [closing](references/closing.md).
 - "Shop muốn nhắc lại mấy lần, cách nhau bao lâu?"
 - "Có lý do mới nào để nhắn lại: hàng mới về, ưu đãi thật, hạn chót thật?"
 - "Ai duyệt tin trước khi gửi?"
-**How to build:** a scheduled Workforce finds the people and an Agent drafts; a person approves each batch (count, recipients, timing, account); a Campaign can run on a list. Each touch is recorded. Stop on reply.
+**How to build:** an Agent on a Schedule finds the people with a fixed Tool and drafts; a person approves each batch (count, recipients, timing, account); an Agent can work through a customer list in one chat. Each touch is recorded. Stop on reply.
 **What goes wrong:** "em hỏi lại ạ" with nothing new; an invented offer or deadline; the sequence continuing after a reply; approving the first message treated as approving all; the same opener sent twice.
 
 Reference: [follow-up](references/follow-up.md).

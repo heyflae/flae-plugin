@@ -21,7 +21,7 @@ Offers, discounts, budgets, posting frequency and targets come from the owner, n
 - "Món nào đang bán chạy, món nào đang chậm? Sắp tới có dịp gì?"
 - "Mỗi tuần shop đăng được mấy bài, đăng ở đâu?"
 - "Ai duyệt bài trước khi đăng? Có từ nào không được dùng?"
-**How to build:** one voice Workspace Skill shared by every Agent that writes; a weekly Workforce drafts the calendar and then the posts; a person approves the calendar, then each batch (count, channel, timing, account); posts are made waiting or hidden. A monthly run of the sales read produces the "what to push" brief for the owner.
+**How to build:** one voice Workspace Skill shared by every Agent that writes; one Agent drafts the calendar and then the posts, each week on a Schedule; a person approves the calendar, then each batch (count, channel, timing, account); posts are made waiting or hidden. A monthly run of the sales read produces the "what to push" brief for the owner.
 **What goes wrong:** a voice invented without samples; an opening of flattery; a price, discount or stock the data did not give; a post published without approval; superlatives, health or money effects or a named competitor in a post; the twentieth post no longer sounds like the first.
 
 Reference: [voice-and-content](references/voice-and-content.md).
@@ -37,7 +37,7 @@ Reference: [voice-and-content](references/voice-and-content.md).
 - "Shop có thể đưa ra ưu đãi gì, mức nào, đến ngày nào? Ngân sách bao nhiêu?"
 - "Lần trước shop làm gì tương tự, kết quả ra sao?"
 - "Ai duyệt kế hoạch trước khi làm?"
-**How to build:** an Agent writes a one-page plan and the owner approves it before any post; the calendar's drafts reuse the voice Workspace Skill and go through approval as in 1.1; the plan can start a Campaign when it contacts a list; after it ends, the reading in 1.3 closes the loop.
+**How to build:** an Agent writes a one-page plan and the owner approves it before any post; the calendar's drafts reuse the voice Workspace Skill and go through approval as in 1.1; when the plan contacts many customers, an Agent works through the list in one chat; after it ends, the reading in 1.3 closes the loop.
 **What goes wrong:** an offer, a discount or a budget decided by the Assistant; a target number made up; a channel picked for the shop's habit, not the audience's; a dependency missed (the page not ready before the posts); a goal that cannot be measured.
 
 Reference: [promotions](references/promotions.md).
@@ -52,7 +52,7 @@ Reference: [promotions](references/promotions.md).
 - "Số liệu nằm ở đâu: đơn hàng, tiền quảng cáo, lượt bài đăng?"
 - "Shop có mục tiêu nào cho kỳ này không? Bao nhiêu thì tính là đạt, gần đạt, chưa đạt?"
 - "Khách nói họ biết shop từ đâu, có ai ghi lại không?"
-**How to build:** a scheduled Workforce reads the numbers and an Agent writes the reading; nothing is sent or posted by it. The three actions go to the owner, who decides; a test of a change is planned as in 1.2.
+**How to build:** an Agent on a Schedule reads the numbers with fixed Tools and writes the reading; nothing is sent or posted by it. The three actions go to the owner, who decides; a test of a change is planned as in 1.2.
 **What goes wrong:** a number invented where data is missing; a figure with no comparison; revenue credited to a campaign without a trace; a trend called from too few periods; five or more actions instead of three; urgency manufactured when growth is steady; a sale counted twice.
 
 Reference: [what-works](references/what-works.md).

@@ -9,7 +9,7 @@ Cách nhanh nhất: trong FLAE, mở **Cài đặt › AI clients**, mục **Cà
 **Claude Code**
 
 ```bash
-claude plugin marketplace add vinh-heyflae/flae-plugin --scope project
+claude plugin marketplace add heyflae/flae-plugin --scope project
 claude plugin install flae@flae --scope project
 claude mcp add --transport http --scope project flae-<id> https://api.heyflae.com/mcp/w/<workspace_id>
 ```
@@ -17,7 +17,7 @@ claude mcp add --transport http --scope project flae-<id> https://api.heyflae.co
 **Codex**
 
 ```bash
-codex plugin marketplace add vinh-heyflae/flae-plugin
+codex plugin marketplace add heyflae/flae-plugin
 codex plugin add flae@flae
 ```
 
@@ -47,7 +47,7 @@ The quickest way: in FLAE, open **Settings › AI clients**, section **Install t
 **Claude Code**
 
 ```bash
-claude plugin marketplace add vinh-heyflae/flae-plugin --scope project
+claude plugin marketplace add heyflae/flae-plugin --scope project
 claude plugin install flae@flae --scope project
 claude mcp add --transport http --scope project flae-<id> https://api.heyflae.com/mcp/w/<workspace_id>
 ```
@@ -55,7 +55,7 @@ claude mcp add --transport http --scope project flae-<id> https://api.heyflae.co
 **Codex**
 
 ```bash
-codex plugin marketplace add vinh-heyflae/flae-plugin
+codex plugin marketplace add heyflae/flae-plugin
 codex plugin add flae@flae
 ```
 
