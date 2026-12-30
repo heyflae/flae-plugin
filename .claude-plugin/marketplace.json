@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "flae",
-      "source": "./plugins/flae",
+      "source": "./",
       "description": "Build and check FLAE Agents, Tools and Workforces."
     }
   ]

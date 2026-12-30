@@ -1,0 +1,12 @@
+{
+  "name": "flae",
+  "interface": { "displayName": "FLAE" },
+  "plugins": [
+    {
+      "name": "flae",
+      "source": { "source": "url", "url": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

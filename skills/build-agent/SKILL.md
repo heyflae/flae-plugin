@@ -43,7 +43,7 @@ Be concrete: rules with numbers, examples of good replies, no placeholders. Keep
 
 ## 4. Workspace Skills
 
-- `skill_ids` attaches Workspace Skills by ID, published or not; an archived one is refused. The draft's tests run each ticked Skill's draft, so attach a Skill the same plan created as soon as it exists and test the Agent with it. A published Agent runs only published Skill text, and the Agent cannot be published while it ticks a Skill never published (`SKILL_UNPUBLISHED`): that Skill goes live on the Agent's go-live card, published first (skill `final-review`). Over MCP, the user publishes the Skill, then the Agent, in the Web App.
+- `skill_ids` attaches Workspace Skills by ID, published or not; an archived one is refused. The draft's tests run each ticked Skill's draft, so attach a Skill the same plan created as soon as it exists and test the Agent with it. A published Agent runs only published Skill text, and the Agent cannot be published while it ticks a Skill never published (`SKILL_UNPUBLISHED`): that Skill goes live on the Agent's go-live card, published first (skill `final-review`). Over MCP, the user publishes the Skill, then the Agent, in the Web App; when `workspace_inspect` says `role.staff`, ask for both with one `golive_request` instead (skill `final-review`, FLAE staff).
 - The Tools a ticked Skill mentions are given to the Agent with it; they need not be in `workspace_tool_ids`.
 - `agent_inspect` lists the attached Skills as `skill_ids`. Leave `skill_ids` out of an update to keep them; a list you give replaces them, so read `skill_ids` from `agent_inspect` first and send the whole list, and say in your report exactly which Skills you set.
 
@@ -96,11 +96,11 @@ A voice Agent answers phone calls. Create it with `agent_create(kind="voice")` a
 
 ## 9. Eval set
 
-Every new or changed Agent needs an eval set that passes on its current draft before it goes live: skill `build-eval-set` says how to make, run and fix it. The same step drafts the Agent's production quality Checks (8 to 12 `AI_JUDGE` Checks that grade real customer Tasks): skill `review-quality-checks`.
+Every new or changed Agent needs an eval set that passes on its current draft before it goes live: skill `build-eval-set` says how to make, run and fix it. The same step drafts the Agent's production quality Checks (8 to 12 `AI_JUDGE` Checks that grade real customer Tasks): skill `review-quality-checks`. For `role.staff`, create them with `"production": false` unless the customer asked for the grading: it starts at once and uses their Credits.
 
 ## 10. Answer on Messenger
 
-A Message Automation binds a Facebook Page to one Agent; it delivers the Agent's replies, so the Agent needs no send Tool. In the Web Assistant: `automation_create` with `trigger_type` MESSAGE, `provider` FACEBOOK, the `page_id` and the Agent's ID as `target_id`. The Agent may still be a draft. Find the Page in the `pages` that `integration_inspect` (provider facebook) lists; if the Page is not there, the user connects it on the Integrations page first. The Automation is saved as a draft and goes live on the same go-live card as its Agent, after it. Over MCP there are no Automation tools: the user creates it on the Automations page. If the Agent declares no `contact`, the card warns that it will not know who is messaging; declare `contact` first when the Agent serves customers (section 5).
+A Message Automation binds a Facebook Page to one Agent; it delivers the Agent's replies, so the Agent needs no send Tool. In the Web Assistant: `automation_create` with `trigger_type` MESSAGE, `provider` FACEBOOK, the `page_id` and the Agent's ID as `target_id`. The Agent may still be a draft. Find the Page in the `pages` that `integration_inspect` (provider facebook) lists; if the Page is not there, the user connects it on the Integrations page first. The Automation is saved as a draft and goes live on the same go-live card as its Agent, after it. Over MCP there are no Automation tools: the user creates it on the Automations page (for `role.staff`, the customer creates it and turns it on). If the Agent declares no `contact`, the card warns that it will not know who is messaging; declare `contact` first when the Agent serves customers (section 5).
 
 ## 11. Work on a schedule
 

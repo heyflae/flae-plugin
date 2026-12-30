@@ -1,0 +1,33 @@
+{
+  "name": "flae",
+  "version": "0.5.1",
+  "description": "Skills for building and checking FLAE Agents, Tools, Workspace Skills and Workforces from Claude Code and Codex.",
+  "author": {
+    "name": "FLAE",
+    "url": "https://heyflae.com"
+  },
+  "homepage": "https://heyflae.com",
+  "repository": "https://github.com/heyflae/flae-plugin",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "FLAE",
+    "shortDescription": "Build and check FLAE Agents, Tools and Workforces",
+    "longDescription": "Skills that teach Codex to research a FLAE Workspace, plan, build and test Agents, Tools, Workspace Skills and Workforces, and use the Workspace Brain.",
+    "developerName": "FLAE",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Build an Agent that answers customers' questions about their orders.",
+      "Which of my shop's jobs should I hand to an Agent first?"
+    ],
+    "websiteURL": "https://heyflae.com",
+    "privacyPolicyURL": "https://heyflae.com/en/privacy",
+    "termsOfServiceURL": "https://heyflae.com/en/terms",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

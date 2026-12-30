@@ -137,9 +137,17 @@ In the Web Assistant, nothing is published or turned on except through the go-li
 3. When `blocking` is empty, call `golive_apply` alone with the card's `golive_id`, at once: only `golive_apply` shows the card. Do not propose the same objects again. Never tell the user to approve a card before `golive_apply` returned. The user approves or declines the card; you never pick which write Tools run without asking, and you never override an eval result.
 4. If the user declines with a reason, fix what they asked and propose a new card. If `golive_apply` reports `not_live`, say what went live, what did not and why, and how to pause what is live.
 
+**FLAE staff.** Only over MCP, and only when `workspace_inspect` returns `role.staff` true: the user builds for a customer and cannot open this Workspace in the Web App. Publish this way instead:
+
+- Publish each new Tool with `tool_publish` as soon as its test passed, before `agent_test` and the evals of the Agent that uses it. Publishing it later changes what the Agent runs, so both must run again and cost the customer's Credits again.
+- Once the tests and evals passed, call `golive_request` with the other objects, split as under Separate cards. Fix each `blocking` item and call it again.
+- Give the user the `confirm_url` it returns, and never open it yourself: nothing is live until they press Publish there. A missing review does not block. They read the Skill or Workforce on that page and are its reviewer, so send your verdicts and findings with the link.
+- Poll `golive_status`, waiting between calls, until it is no longer `PROPOSED`. If the page says something changed since it was opened, the user reads it again and presses Publish again; `STALE` needs a new `golive_request`. On `PARTIAL`, report each object in `not_live` with its reason; on `REJECTED`, ask the user what to change.
+- The user asks the customer for what only a member can do: try the build from its `web_url`, set a test recipient, connect an App, turn on the Automation. A Workforce test or eval that needs Internal knowledge may fail for staff, who read only Public: the customer then runs it.
+
 **Separate cards.** Put on a card of its own, and apply it before proposing the next:
 
-- **A change to something in production** (a published object that a live Agent, Workforce, Automation or channel uses). The card shows what changed and the eval result next to the active version's. If `golive_propose` refuses with `GOLIVE_LIVE_CHANGE_ALONE`, propose that object alone and the rest on another card.
+- **A change to something in production** (a published object that a live Agent, Workforce, Automation, channel or running list uses). The card shows what changed and the eval result next to the active version's. If `golive_propose` refuses with `GOLIVE_LIVE_CHANGE_ALONE`, propose that object alone and the rest on another card.
 - **A dependency of an object with a user-required eval set.** When an Agent (or a Workforce) has an eval set the user made required for publishing and it uses a Tool or Agent on the same card, `blocking` says so. Propose and apply the dependency on its own card first, run the dependent's eval set again on its draft, then propose the dependent.
 
 Keep the rest on one card: a new Agent with its Tools, its new Skills and its Message Automation, or a Workforce with its Agents and its App event Automation, is one go-live card. The card publishes in order (Skills before the Agent that ticks them) and starts the Automations last. An Agent's tests ran its Skills' drafts, so a Skill it ticks that is not published, or has unpublished changes, goes on its card: `blocking` says so.

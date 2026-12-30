@@ -52,7 +52,7 @@ A draft Agent can tick a Skill that is not published yet. Its tests (`agent_test
 
 - Attach a new Skill with `agent_update_draft` and `skill_ids` (skill `build-agent`) as soon as it exists, and test it through that Agent.
 - In the Web Assistant, a new Skill goes live on the same go-live card as the Agent that uses it, after a review (skill `final-review`); the card publishes the Skill first. A changed Skill that a live Agent uses is a change to something in production and goes on a card of its own.
-- Over MCP, the user publishes the Skill, then the Agent, in the Web App: an Agent with a Skill never published cannot be published (`SKILL_UNPUBLISHED`).
+- Over MCP, the user publishes the Skill, then the Agent, in the Web App: an Agent with a Skill never published cannot be published (`SKILL_UNPUBLISHED`). When `workspace_inspect` says `role.staff`, ask for both with one `golive_request` instead (skill `final-review`, FLAE staff).
 - An Agent that already has a published Skill sees its new text as soon as the new draft goes live; the Agent needs no change. Its tests already run the new draft, so test it again after a change.
 
 ## 6. Check
